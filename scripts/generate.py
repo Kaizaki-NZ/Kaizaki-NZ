@@ -5,6 +5,7 @@ Only the standard library is used, so it runs as-is in GitHub Actions.
 """
 import base64
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -876,6 +877,25 @@ def main():
     for file_name, svg in cards.items():
         (OUT / file_name).write_text(svg, encoding="utf-8")
         print(f"wrote assets/{file_name} ({len(svg) // 1024} KB)")
+    stamp_readme(cards)
+
+
+def stamp_readme(cards):
+    """Tag each card link in README with a short content hash so GitHub's image cache refreshes on change."""
+    readme_path = ROOT / "README.md"
+    readme = readme_path.read_text(encoding="utf-8")
+
+    def versioned(match):
+        file_name = match.group(1)
+        if file_name not in cards:
+            return match.group(0)
+        version = hashlib.sha1(cards[file_name].encode("utf-8")).hexdigest()[:8]
+        return f'src="./assets/{file_name}?v={version}"'
+
+    updated = re.sub(r'src="\./assets/([\w.-]+\.svg)(?:\?v=\w+)?"', versioned, readme)
+    if updated != readme:
+        readme_path.write_text(updated, encoding="utf-8")
+        print("stamped README card versions")
 
 
 if __name__ == "__main__":
