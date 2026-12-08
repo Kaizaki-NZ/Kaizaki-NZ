@@ -403,8 +403,8 @@ ABILITIES = [
      "HTML · CSS", "html", 2),
     ("Q", "BASIC", "STYLE FLASH", ["Styles a layout fast with", "utility classes and ready", "components."],
      "TAILWIND · BOOTSTRAP", "tailwind", 2),
-    ("E", "SIGNATURE", "SCRIPT SMOKE", ["Brings static pages to", "life with interactive", "JavaScript."],
-     "JAVASCRIPT", "js", 1),
+    ("E", "SIGNATURE", "SCRIPT SMOKE", ["Brings pages to life with", "JavaScript, TypeScript,", "React and Next.js."],
+     "JS · TS · REACT · NEXT.JS", "react", 1),
     ("X", "ULTIMATE", "DATA PROTOCOL", ["Wires the frontend to PHP", "or Supabase, backed by", "MySQL and PostgreSQL."],
      "PHP · SQL · SUPABASE", "php", 0),
 ]
@@ -452,10 +452,11 @@ ARSENAL_GUNS = {"SIDEARMS": "pistol", "SMGS": "smg", "RIFLES": "rifle", "SNIPERS
 ARSENAL = [
     ("SIDEARMS", "TOOLING", [("git", "GIT", 400), ("github", "GITHUB", 400), ("vscode", "VS CODE", 200)]),
     ("SMGS", "FRONTEND", [("html", "HTML", 800), ("css", "CSS", 1100), ("js", "JAVASCRIPT", 1600),
-                          ("bootstrap", "BOOTSTRAP", 1200), ("tailwind", "TAILWIND", 1400)]),
+                          ("ts", "TYPESCRIPT", 1800), ("react", "REACT", 2000), ("nextjs", "NEXT.JS", 2300)]),
     ("RIFLES", "BACKEND", [("php", "PHP", 2200), ("mysql", "MYSQL", 2000), ("postgres", "POSTGRESQL", 2100),
                           ("supabase", "SUPABASE", 1800), ("xampp", "XAMPP", 900)]),
-    ("SNIPERS", "DESIGN", [("figma", "FIGMA", 2500)]),
+    ("SNIPERS", "STYLE & DESIGN", [("figma", "FIGMA", 2500), ("tailwind", "TAILWIND", 1400),
+                                   ("bootstrap", "BOOTSTRAP", 1200)]),
 ]
 KILL_FEED = [("js", "UNDEFINED IS NOT A FUNCTION"), ("css", "DIV NOT CENTERED"),
              ("php", "MISSING SEMICOLON"), ("mysql", "SQL SYNTAX ERROR")]
@@ -849,7 +850,7 @@ def eye_glyph():
             f'<circle cx="32" cy="32" r="6" fill="{ACCENT}"/>')
 
 
-DIVIDER_WORDS = "HTML · CSS · JAVASCRIPT · PHP · MYSQL · POSTGRESQL · SUPABASE · TAILWIND · BOOTSTRAP · FIGMA · GIT · "
+DIVIDER_WORDS = "HTML · CSS · JAVASCRIPT · TYPESCRIPT · REACT · NEXT.JS · PHP · MYSQL · POSTGRESQL · SUPABASE · TAILWIND · BOOTSTRAP · FIGMA · GIT · "
 
 
 def divider_card():
