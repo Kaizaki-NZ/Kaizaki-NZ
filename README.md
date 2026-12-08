@@ -6,25 +6,25 @@
 <a href="https://www.linkedin.com/in/khalil-amin-adillah-3a539b27a"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/comms-linkedin.svg?v=f82ceb14" height="44" alt="LinkedIn" /></a>
 <a href="https://github.com/Kaizaki-NZ?tab=repositories"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/intel-repos.svg?v=3d6c3ed6" height="44" alt="Public repositories" /></a>
 
-<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=944e0579" width="100%" alt="" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=93e80535" width="100%" alt="" />
 
 <img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/abilities.svg?v=7adb53f9" width="100%" alt="Abilities: Markup Wall (HTML, CSS), Style Flash (Tailwind, Bootstrap), Script Smoke (JavaScript), Data Protocol (PHP, MySQL)" />
 
-<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=944e0579" width="100%" alt="" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=93e80535" width="100%" alt="" />
 
-<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/arsenal.svg?v=fae53562" width="100%" alt="Arsenal: Git, GitHub, VS Code, HTML, CSS, JavaScript, Bootstrap, Tailwind, PHP, MySQL, XAMPP, Figma" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/arsenal.svg?v=47147880" width="100%" alt="Arsenal: Git, GitHub, VS Code, HTML, CSS, JavaScript, Bootstrap, Tailwind, PHP, MySQL, XAMPP, Figma" />
 
-<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=944e0579" width="100%" alt="" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=93e80535" width="100%" alt="" />
 
 <img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/killfeed.svg?v=ddded6bb" width="100%" alt="Combat report: building a boarding house management app, learning PHP and MySQL, open to collaborate" />
 
-<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=944e0579" width="100%" alt="" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=93e80535" width="100%" alt="" />
 
 <img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/range.svg?v=145ac169" width="100%" alt="The Range: contribution graph for the last 52 weeks" />
 
 <img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/career.svg?v=e9fd94a5" width="100%" alt="Career: contributions, streaks, stats and languages" />
 
-<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=944e0579" width="100%" alt="" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=93e80535" width="100%" alt="" />
 
 <table>
   <tr>

@@ -454,7 +454,9 @@ def abilities_card():
 
 ARSENAL_GUNS = {"SIDEARMS": "pistol", "SMGS": "smg", "RIFLES": "rifle", "SNIPERS": "sniper"}
 ARSENAL = [
-    ("SIDEARMS", "TOOLING", [("git", "GIT", 400), ("github", "GITHUB", 400), ("vscode", "VS CODE", 200)]),
+    ("SIDEARMS", "TOOLING & NETWORK", [("git", "GIT", 400), ("github", "GITHUB", 400), ("vscode", "VS CODE", 200),
+                                       ("linux", "LINUX", 900), ("network", "PACKET TRACER", 700),
+                                       ("vlan", "SUBNET · VLAN", 800)]),
     ("SMGS", "FRONTEND", [("html", "HTML", 800), ("css", "CSS", 1100), ("js", "JAVASCRIPT", 1600),
                           ("ts", "TYPESCRIPT", 1800), ("react", "REACT", 2000), ("nextjs", "NEXT.JS", 2300)]),
     ("RIFLES", "BACKEND", [("php", "PHP", 2200), ("mysql", "MYSQL", 2000), ("postgres", "POSTGRESQL", 2100),
@@ -865,7 +867,7 @@ def eye_glyph():
             f'<circle cx="32" cy="32" r="6" fill="{ACCENT}"/>')
 
 
-DIVIDER_WORDS = "HTML · CSS · JAVASCRIPT · TYPESCRIPT · REACT · NEXT.JS · PHP · MYSQL · POSTGRESQL · SUPABASE · TAILWIND · BOOTSTRAP · FIGMA · GIT · "
+DIVIDER_WORDS = "HTML · CSS · JAVASCRIPT · TYPESCRIPT · REACT · NEXT.JS · PHP · MYSQL · POSTGRESQL · SUPABASE · TAILWIND · BOOTSTRAP · FIGMA · GIT · LINUX · NETWORKING · "
 
 
 def divider_card():
