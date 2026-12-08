@@ -28,26 +28,9 @@ Outside of code, I like anime and clean UI design.
 
 ## Tech stack
 
-<div align="center">
-<table>
-  <tr>
-    <td><b>Frontend</b></td>
-    <td><img src="https://skillicons.dev/icons?i=html,css,js,bootstrap,tailwind&theme=dark" alt="Frontend" /></td>
-  </tr>
-  <tr>
-    <td><b>Backend</b></td>
-    <td><img src="https://skillicons.dev/icons?i=php,mysql,xampp&theme=dark" alt="Backend" /></td>
-  </tr>
-  <tr>
-    <td><b>Design</b></td>
-    <td><img src="https://skillicons.dev/icons?i=figma&theme=dark" alt="Design" /></td>
-  </tr>
-  <tr>
-    <td><b>Workflow</b></td>
-    <td><img src="https://skillicons.dev/icons?i=git,github,vscode&theme=dark" alt="Workflow" /></td>
-  </tr>
-</table>
-</div>
+<p align="center">
+  <img width="100%" src="assets/arsenal.svg" alt="Tech stack: Git, GitHub, VS Code, HTML, CSS, JavaScript, Bootstrap, Tailwind, PHP, MySQL, XAMPP, Figma" />
+</p>
 
 ## Projects
 
