@@ -16,7 +16,7 @@
 
 ## About me
 
-<img align="right" width="300" src="https://raw.githubusercontent.com/devSouvik/devSouvik/master/gif3.gif" alt="coding" />
+<img align="right" width="260" src="https://user-images.githubusercontent.com/74038190/229223263-cf2e4b07-2615-4f87-9c38-e37600f8381a.gif" alt="developer at a desk" />
 
 I'm an informatics student, and building websites is the part of it I enjoy most. Right now I'm working on my [portfolio site](https://github.com/Kaizaki-NZ/Portofolio-Khalil), getting better at JavaScript, and learning backend work with PHP and MySQL.
 
