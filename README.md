@@ -1,1 +1,91 @@
+<!-- ============ HEADER ============ -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:6a11cb,100:c471ed&height=200&section=header&text=Hi,%20I'm%20Khalil%20👋&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Web%20Developer%20%7C%20Informatics%20Student&descAlignY=58&descSize=18" alt="header" />
+</p>
 
+<p align="center">
+  <a href="https://github.com/Kaizaki-NZ">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=C471ED&center=true&vCenter=true&width=600&lines=Building+things+for+the+web+🌐;HTML+·+CSS+·+JavaScript+·+PHP;Always+learning+something+new+✨" alt="Typing SVG" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=Kaizaki-NZ&label=Profile%20Views&color=c471ed&style=flat-square" alt="profile views" />
+  <a href="https://github.com/Kaizaki-NZ?tab=followers"><img src="https://img.shields.io/github/followers/Kaizaki-NZ?label=Followers&style=flat-square&color=6a11cb" alt="followers" /></a>
+</p>
+
+---
+
+## 🧑‍💻 About Me
+
+<img align="right" width="300" src="https://raw.githubusercontent.com/devSouvik/devSouvik/master/gif3.gif" alt="coding" />
+
+- 🎓 Informatics student who loves building websites
+- 🔭 Currently working on **[Portofolio-Khalil](https://github.com/Kaizaki-NZ/Portofolio-Khalil)**
+- 🌱 Learning **JavaScript** deeper and backend with **PHP & MySQL**
+- 🤝 Open to collaborate on web projects
+- 💬 Ask me about **HTML, CSS, JavaScript, PHP**
+- ⚡ Fun fact: I like anime and clean UI design
+
+<br clear="right" />
+
+---
+
+## 🛠️ Tech Stack
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=html,css,js,php,mysql,bootstrap,tailwind&theme=dark" alt="languages" />
+  <br/><br/>
+  <img src="https://skillicons.dev/icons?i=git,github,vscode,figma,xampp&theme=dark" alt="tools" />
+</p>
+
+---
+
+## 🚀 Featured Projects
+
+<p align="center">
+  <a href="https://github.com/Kaizaki-NZ/Portofolio-Khalil">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=Kaizaki-NZ&repo=Portofolio-Khalil&theme=radical&hide_border=true&bg_color=0d1117" alt="Portofolio-Khalil" />
+  </a>
+  <a href="https://github.com/Kaizaki-NZ/Manajemen_Kost">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=Kaizaki-NZ&repo=Manajemen_Kost&theme=radical&hide_border=true&bg_color=0d1117" alt="Manajemen_Kost" />
+  </a>
+</p>
+
+| Project | Description | Tech |
+|---|---|---|
+| 🌐 [Portofolio-Khalil](https://github.com/Kaizaki-NZ/Portofolio-Khalil) | My personal portfolio website | HTML, CSS |
+| 🏠 [Manajemen_Kost](https://github.com/Kaizaki-NZ/Manajemen_Kost) | Boarding house (kost) management app | JavaScript |
+| 📘 [Laporan-Praktikum3-PemWeb](https://github.com/Kaizaki-NZ/Laporan-Praktikum3-PemWeb) | Web programming lab report | PHP |
+| 📗 [Laporan-Praktikum2-PemWeb](https://github.com/Kaizaki-NZ/Laporan-Praktikum2-PemWeb) | Web programming lab report | HTML |
+
+---
+
+## 📊 GitHub Stats
+
+<p align="center">
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=Kaizaki-NZ&show_icons=true&theme=radical&hide_border=true&bg_color=0d1117&count_private=true&include_all_commits=true" alt="stats" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Kaizaki-NZ&layout=donut&theme=radical&hide_border=true&bg_color=0d1117&langs_count=6" alt="top languages" />
+</p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=Kaizaki-NZ&theme=radical&hide_border=true&background=0d1117" alt="streak" />
+</p>
+
+<p align="center">
+  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Kaizaki-NZ&bg_color=0d1117&color=c471ed&line=6a11cb&point=ffffff&area=true&hide_border=true" alt="activity graph" />
+</p>
+
+---
+
+## 📫 Connect With Me
+
+<p align="center">
+  <a href="https://github.com/Kaizaki-NZ"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="https://github.com/Kaizaki-NZ/Portofolio-Khalil"><img src="https://img.shields.io/badge/Portfolio-6a11cb?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+</p>
+
+<!-- ============ FOOTER ============ -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:c471ed,50:6a11cb,100:0d1117&height=120&section=footer" alt="footer" />
+</p>
