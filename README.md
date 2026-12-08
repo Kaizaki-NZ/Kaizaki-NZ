@@ -37,4 +37,6 @@
 
 <sub>This profile isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</sub>
 
+<sub>Weapon silhouettes by Bes-ART from Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Glock_19_silhouette.svg">Glock 19</a>, <a href="https://commons.wikimedia.org/wiki/File:H%26K_MP5_silhouette.svg">H&amp;K MP5</a>, <a href="https://commons.wikimedia.org/wiki/File:Colt_M4A1_silhouette.svg">Colt M4A1</a>, <a href="https://commons.wikimedia.org/wiki/File:Sako_TRG_silhouette.svg">Sako TRG</a>), licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Recoloured for these cards.</sub>
+
 </div>

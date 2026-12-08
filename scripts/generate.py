@@ -105,7 +105,7 @@ def summarize(user):
             return "NO ACTIVE STREAK"
         start = dt.date.fromisoformat(days[end_index - length + 1]["date"])
         end = dt.date.fromisoformat(days[end_index]["date"])
-        return f"{start:%b %d} - {end:%b %d}".upper()
+        return (f"{start:%b %d}" if start == end else f"{start:%b %d} - {end:%b %d}").upper()
 
     return {
         "days": days,
@@ -267,8 +267,28 @@ GUN_SHAPES = {
 WEAPON_IMAGES = ASSETS / "weapons"
 
 
+def weapon_vector(path, kind, x, y, width, extra):
+    """Inline a single-colour SVG silhouette and paint it with the silver gradient."""
+    raw = path.read_text(encoding="utf-8")
+    view_box = re.search(r'viewBox="([^"]+)"', raw).group(1)
+    body = re.search(r"<svg[^>]*>(.*)</svg>", raw, re.S).group(1)
+    body = re.sub(r"<metadata.*?</metadata>", "", body, flags=re.S)
+    body = re.sub(r"<sodipodi:[^>]*/>", "", body)
+    body = re.sub(r'style="[^"]*"', 'fill="url(#gunfill)"', body)
+    body = re.sub(r'\s(?:inkscape|sodipodi):[\w-]+="[^"]*"', "", body)
+    body = re.sub(r'id="([^"]+)"', lambda m: f'id="{kind}_{m.group(1)}"', body)
+    body = re.sub(r"url\(#(?!gunfill)([^)]+)\)", lambda m: f"url(#{kind}_{m.group(1)})", body)
+    _, _, vb_w, vb_h = (float(v) for v in view_box.split())
+    height = width * vb_h / vb_w
+    return (f'<g {extra}><svg x="{x:.1f}" y="{y - height * 0.3:.1f}" width="{width:.1f}" height="{height:.1f}" '
+            f'viewBox="{view_box}" preserveAspectRatio="xMaxYMid meet">{body}</svg></g>')
+
+
 def gun(kind, x, y, width, extra=""):
     """Draw a weapon: a picture from scripts/assets/weapons/<kind>.png if one is there, else the silhouette."""
+    vector = WEAPON_IMAGES / f"{kind}.svg"
+    if vector.exists():
+        return weapon_vector(vector, kind, x, y, width, extra)
     picture = WEAPON_IMAGES / f"{kind}.png"
     if picture.exists():
         data = base64.b64encode(picture.read_bytes()).decode()
@@ -544,9 +564,10 @@ def range_card(stats):
     parts.append(text(ammo_x + 6, bar_y + 6, f"/ {len(targets)}", 14, fill=MUTED))
 
     # rifle with recoil and muzzle flash on each hit
+    recoil = 7 if (WEAPON_IMAGES / "rifle.svg").exists() else -7
     kick, flash = ["0%{transform:none}"], ["0%{opacity:0}"]
     for h in hits:
-        kick += [f"{h:.2f}%{{transform:translateX(-7px) rotate(-2deg)}}", f"{min(h + 1.6, 99.9):.2f}%{{transform:none}}"]
+        kick += [f"{h:.2f}%{{transform:translateX({recoil}px) rotate({-recoil / 3.5:.0f}deg)}}", f"{min(h + 1.6, 99.9):.2f}%{{transform:none}}"]
         flash += [f"{max(h - 0.01, 0):.2f}%{{opacity:0}}", f"{h:.2f}%{{opacity:1}}", f"{min(h + 0.9, 99.9):.2f}%{{opacity:0}}"]
     kick.append("100%{transform:none}")
     flash.append("100%{opacity:0}")
@@ -555,10 +576,15 @@ def range_card(stats):
     rules.append("@keyframes flash{" + "".join(flash) + "}.flash{opacity:0;animation:flash " + f"{cycle:.2f}s linear infinite}}")
     rifle_x, rifle_w = px + pw - 238, 200
     rifle_y = py + ph - 82
-    muzzle_x, muzzle_y = rifle_x + rifle_w, rifle_y + 13.5 * rifle_w / 120
+    faces_left = (WEAPON_IMAGES / "rifle.svg").exists()  # the Commons silhouettes point left, toward the targets
+    direction = -1 if faces_left else 1
+    if faces_left:
+        muzzle_x, muzzle_y = rifle_x + rifle_w * 0.105, rifle_y + 6
+    else:
+        muzzle_x, muzzle_y = rifle_x + rifle_w, rifle_y + 13.5 * rifle_w / 120
     parts.append(f'<g class="kick">{gun("rifle", rifle_x, rifle_y, rifle_w)}</g>')
-    parts.append(f'<g class="flash"><polygon points="{muzzle_x},{muzzle_y - 7} {muzzle_x + 22},{muzzle_y} {muzzle_x},{muzzle_y + 7} '
-                 f'{muzzle_x + 8},{muzzle_y}" fill="#ffd27a"/><circle cx="{muzzle_x + 4}" cy="{muzzle_y}" r="5" fill="#fff"/></g>')
+    parts.append(f'<g class="flash"><polygon points="{muzzle_x},{muzzle_y - 7} {muzzle_x + 22 * direction},{muzzle_y} {muzzle_x},{muzzle_y + 7} '
+                 f'{muzzle_x + 8 * direction},{muzzle_y}" fill="#ffd27a"/><circle cx="{muzzle_x + 4 * direction}" cy="{muzzle_y}" r="5" fill="#fff"/></g>')
     parts.append(text(px + pw - 28, py + ph - 14, "RIFLE", 10, spacing=3, fill=MUTED, anchor="end"))
     return svg_document(int(py + ph + 24), "".join(parts), extra_style="".join(rules))
 
