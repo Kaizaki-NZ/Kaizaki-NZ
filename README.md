@@ -34,15 +34,6 @@ Outside of code, I like anime and clean UI design.
 
 ## Projects
 
-<p align="center">
-  <a href="https://github.com/Kaizaki-NZ/Portofolio-Khalil">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=Kaizaki-NZ&repo=Portofolio-Khalil&theme=radical&hide_border=true&bg_color=0d1117" alt="Portofolio-Khalil" />
-  </a>
-  <a href="https://github.com/Kaizaki-NZ/Manajemen_Kost">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=Kaizaki-NZ&repo=Manajemen_Kost&theme=radical&hide_border=true&bg_color=0d1117" alt="Manajemen_Kost" />
-  </a>
-</p>
-
 | Project | Description | Tech |
 |---|---|---|
 | [Portofolio-Khalil](https://github.com/Kaizaki-NZ/Portofolio-Khalil) | Personal portfolio website | HTML, CSS |
@@ -53,16 +44,16 @@ Outside of code, I like anime and clean UI design.
 ## GitHub stats
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=Kaizaki-NZ&show_icons=true&theme=radical&hide_border=true&bg_color=0d1117&count_private=true&include_all_commits=true" alt="stats" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Kaizaki-NZ&layout=donut&theme=radical&hide_border=true&bg_color=0d1117&langs_count=6" alt="top languages" />
+  <img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Kaizaki-NZ&theme=radical" alt="contributions" />
+</p>
+
+<p align="center">
+  <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Kaizaki-NZ&theme=radical" alt="stats" />
+  <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Kaizaki-NZ&theme=radical" alt="top languages" />
 </p>
 
 <p align="center">
   <img src="https://streak-stats.demolab.com?user=Kaizaki-NZ&theme=radical&hide_border=true&background=0d1117" alt="streak" />
-</p>
-
-<p align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Kaizaki-NZ&bg_color=0d1117&color=c471ed&line=6a11cb&point=ffffff&area=true&hide_border=true" alt="activity graph" />
 </p>
 
 ## Find me
