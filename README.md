@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="https://github.com/Kaizaki-NZ">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=C471ED&center=true&vCenter=true&width=600&lines=I+build+websites;HTML+·+CSS+·+JavaScript+·+PHP;Currently+learning+PHP+and+MySQL" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=C471ED&center=true&vCenter=true&width=600&lines=I+build+websites;HTML+%C2%B7+CSS+%C2%B7+JavaScript+%C2%B7+PHP;Currently+learning+PHP+and+MySQL" alt="Typing SVG" />
   </a>
 </p>
 
