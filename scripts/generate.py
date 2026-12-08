@@ -20,15 +20,16 @@ OUT = ROOT / "assets"
 # Notebook outputs inflate byte counts, so they would drown out the languages actually written.
 EXCLUDED_LANGUAGES = {"Jupyter Notebook"}
 
-ACCENT = "#c471ed"
-ACCENT_DEEP = "#6a11cb"
-ALERT = "#ff6b8b"
-BG = "#0d1117"
-PANEL = "#131722"
-CARD = "#1a1f2c"
-EDGE = "#2a3142"
-TEXT = "#eef0f6"
-MUTED = "#7d8597"
+ACCENT = "#ff4d5e"
+ACCENT_DEEP = "#b3263a"
+ALERT = "#ff4d5e"
+TEAL = "#3fe0b0"
+BG = "#0f1620"
+PANEL = "#131b26"
+CARD = "#18212e"
+EDGE = "#283445"
+TEXT = "#ece8e1"
+MUTED = "#7f8a99"
 WIDTH = 1000
 
 TIERS = [  # (name, minimum contributions in the last 365 days, colour)
@@ -45,8 +46,8 @@ query($login:String!){ user(login:$login){
   contributionsCollection{ totalCommitContributions totalPullRequestContributions totalIssueContributions
     contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionCount weekday } } } }
   repositoriesContributedTo(contributionTypes:[COMMIT,PULL_REQUEST,ISSUE,REPOSITORY]){ totalCount }
-  repositories(first:100, ownerAffiliations:OWNER, isFork:false){
-    nodes{ stargazerCount languages(first:10, orderBy:{field:SIZE,direction:DESC}){ edges{ size node{ name color } } } } }
+  repositories(first:100, ownerAffiliations:OWNER, isFork:false, privacy:PUBLIC){
+    totalCount nodes{ stargazerCount languages(first:10, orderBy:{field:SIZE,direction:DESC}){ edges{ size node{ name color } } } } }
 }}"""
 
 
@@ -121,6 +122,7 @@ def summarize(user):
         "issues": collection["totalIssueContributions"],
         "stars": sum(r["stargazerCount"] for r in user["repositories"]["nodes"]),
         "contributed_to": user["repositoriesContributedTo"]["totalCount"],
+        "repos": user["repositories"]["totalCount"],
         "languages": [(n, s / total_bytes * 100, colors[n]) for n, s in languages.most_common(6)],
         "badges": [
             ("FLAWLESS", "7-DAY STREAK", longest >= 7),
@@ -175,17 +177,20 @@ def base_style():
     return STYLE
 
 
-def svg_document(height, body, extra_style="", extra_defs=""):
+def svg_document(height, body, extra_style="", extra_defs="", width=WIDTH, plain=True):
     background = (
         f'<defs><pattern id="stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
         f'<line x1="0" y1="0" x2="0" y2="14" stroke="#fff" stroke-opacity="0.025" stroke-width="2"/></pattern>'
         f'<radialGradient id="glowbg" cx="100%" cy="0%" r="75%"><stop offset="0" stop-color="{ACCENT_DEEP}" stop-opacity="0.32"/>'
-        f'<stop offset="1" stop-color="{ACCENT_DEEP}" stop-opacity="0"/></radialGradient>{extra_defs}</defs>'
-        f'<rect width="{WIDTH}" height="{height}" rx="14" fill="{BG}"/>'
-        f'<rect width="{WIDTH}" height="{height}" rx="14" fill="url(#stripes)"/>'
-        f'<rect width="{WIDTH}" height="{height}" rx="14" fill="url(#glowbg)"/>'
+        f'<stop offset="1" stop-color="{ACCENT_DEEP}" stop-opacity="0"/></radialGradient>'
+        f'<linearGradient id="gunfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f6"/>'
+        f'<stop offset=".55" stop-color="#b8c0cc"/><stop offset="1" stop-color="#6f7887"/></linearGradient>{extra_defs}</defs>'
     )
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}">'
+    if not plain:
+        background += (f'<rect width="{width}" height="{height}" rx="14" fill="{BG}"/>'
+                       f'<rect width="{width}" height="{height}" rx="14" fill="url(#stripes)"/>'
+                       f'<rect width="{width}" height="{height}" rx="14" fill="url(#glowbg)"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">'
             f'<style>{base_style()}{extra_style}</style>{background}{body}</svg>')
 
 
@@ -235,6 +240,48 @@ def credit_mark(x, y, r=5, color=MUTED):
             f'stroke="{color}" stroke-width="1.2"/>')
 
 
+# Original weapon silhouettes, drawn on a 120 x 36 grid (muzzle at the right edge).
+GUN_SHAPES = {
+    "pistol": [
+        "M4 8h62l4 3v7H4z", "M70 12h8v4h-8z", "M18 18h16l-4 16H16z", "M34 18c0 6 4 8 10 8v-3c-4 0-6-2-6-5z",
+    ],
+    "smg": [
+        "M0 10h4v10H0z", "M4 12h16v3H4z", "M4 18h16v2H4z", "M20 8h50l4 3v9H20z", "M74 12h24v5H74z", "M98 13h10v3H98z",
+        "M44 20h8l2 15h-8z", "M28 20h8l-3 12h-8z", "M30 4h22v4H30z",
+    ],
+    "rifle": [
+        "M0 11l22-3 4 4v10L4 26 0 24z", "M24 8h50v12H24z", "M74 10h28v8H74z", "M102 12h18v3h-18z", "M54 20h10l5 14-9 1z",
+        "M34 20h8l-4 12-8-1z", "M38 3h20v5H38z", "M80 18h14v3H80z",
+    ],
+    "sniper": [
+        "M0 12l20-3 4 3v10L4 26 0 24z", "M22 10h40v11H22z", "M62 13h58v3H62z", "M30 2h34v6H30z", "M26 3h4v4h-4z",
+        "M64 3h4v4h-4z", "M42 21h8l2 9h-8z", "M30 21h7l-3 10h-7z", "M84 16l-6 18M88 16l6 18",
+    ],
+    "shotgun": [
+        "M0 12l24-4 4 4v10L4 26 0 24z", "M28 8h44v12H28z", "M72 9h44v5H72z", "M74 15h30v5H74z", "M38 20h8l-4 12-8-1z",
+        "M44 3h12v5H44z",
+    ],
+}
+
+
+WEAPON_IMAGES = ASSETS / "weapons"
+
+
+def gun(kind, x, y, width, extra=""):
+    """Draw a weapon: a picture from scripts/assets/weapons/<kind>.png if one is there, else the silhouette."""
+    picture = WEAPON_IMAGES / f"{kind}.png"
+    if picture.exists():
+        data = base64.b64encode(picture.read_bytes()).decode()
+        height = width * 0.36
+        return (f'<g {extra}><image x="{x:.1f}" y="{y - height * 0.2:.1f}" width="{width:.1f}" height="{height * 1.4:.1f}" '
+                f'preserveAspectRatio="xMaxYMid meet" href="data:image/png;base64,{data}"/></g>')
+    scale = width / 120
+    shapes = "".join(f'<path d="{d}"/>' if not d.startswith("M84") else
+                     f'<path d="{d}" fill="none" stroke="url(#gunfill)" stroke-width="3"/>' for d in GUN_SHAPES[kind])
+    return (f'<g transform="translate({x:.1f} {y:.1f}) scale({scale:.3f})" fill="url(#gunfill)" {extra}>{shapes}'
+            f'<path d="M24 14h48" stroke="#0f1620" stroke-opacity=".35" stroke-width="1.5"/></g>')
+
+
 # ---------------------------------------------------------------- cards
 
 def hero_card():
@@ -246,7 +293,13 @@ def hero_card():
     # right "agent portrait" zone
     parts.append(f'<clipPath id="zone"><polygon points="{split + 40},{py} {px + pw},{py} {px + pw},{py + ph - 24} '
                  f'{px + pw - 24},{py + ph} {split - 10},{py + ph}"/></clipPath>')
-    parts.append(f'<g clip-path="url(#zone)"><rect x="{split - 20}" y="{py}" width="{pw}" height="{ph}" fill="url(#zoneglow)"/>'
+    portrait = ASSETS / "agent.png"
+    portrait_svg = ""
+    if portrait.exists():  # optional picture behind the emblem
+        data = base64.b64encode(portrait.read_bytes()).decode()
+        portrait_svg = (f'<image x="{split - 20}" y="{py}" width="{px + pw - split + 20}" height="{ph}" opacity="0.55" '
+                        f'preserveAspectRatio="xMidYMin slice" href="data:image/png;base64,{data}"/>')
+    parts.append(f'<g clip-path="url(#zone)"><rect x="{split - 20}" y="{py}" width="{pw}" height="{ph}" fill="url(#zoneglow)"/>{portrait_svg}'
                  + "".join(f'<line x1="{split + i * 26}" y1="{py}" x2="{split + i * 26 - 120}" y2="{py + ph}" '
                            f'stroke="{ACCENT}" stroke-opacity="0.05" stroke-width="8"/>' for i in range(16))
                  + f'<rect class="scan" x="{split - 20}" y="{py}" width="{pw}" height="3" fill="{ACCENT}" opacity="0.18"/></g>')
@@ -351,6 +404,7 @@ def abilities_card():
     return svg_document(height, "".join(parts))
 
 
+ARSENAL_GUNS = {"SIDEARMS": "pistol", "SMGS": "smg", "RIFLES": "rifle", "SNIPERS": "sniper"}
 ARSENAL = [
     ("SIDEARMS", "TOOLING", [("git", "GIT", 400), ("github", "GITHUB", 400), ("vscode", "VS CODE", 200)]),
     ("SMGS", "FRONTEND", [("html", "HTML", 800), ("css", "CSS", 1100), ("js", "JAVASCRIPT", 1600),
@@ -361,7 +415,8 @@ ARSENAL = [
 KILL_FEED = [("js", "UNDEFINED IS NOT A FUNCTION"), ("css", "DIV NOT CENTERED"),
              ("php", "MISSING SEMICOLON"), ("mysql", "SQL SYNTAX ERROR")]
 REPORT = [("CURRENT MISSION", "Building a boarding house management app"),
-          ("TRAINING", "Leveling up in PHP & MySQL"), ("COMMS", f"github.com/{LOGIN}")]
+          ("TRAINING", "Leveling up in PHP & MySQL"),
+          ("STATUS", "Open to collaborate on web projects")]
 
 
 def arsenal_card():
@@ -385,7 +440,8 @@ def arsenal_card():
         cx = inner + ci * (col_w + gap)
         parts.append(f'<g class="r" {delay(0.2 + ci * 0.08)}>' + text(cx, py + 128, heading, 28, "t")
                      + text(cx, py + 143, sub, 10, spacing=2.5, fill=ACCENT)
-                     + f'<line x1="{cx + 110}" y1="{py + 119}" x2="{cx + col_w}" y2="{py + 119}" stroke="{EDGE}"/></g>')
+                     + gun(ARSENAL_GUNS[heading], cx + col_w - (60 if heading == "SIDEARMS" else 96), py + 106,
+                           60 if heading == "SIDEARMS" else 96) + '</g>')
         for ii, (icon_name, label, cost) in enumerate(items):
             iy = items_top + ii * (item_h + item_gap)
             order += 1
@@ -393,32 +449,12 @@ def arsenal_card():
                          + icon(icon_name, cx + 9, iy + 8, 30) + text(cx + 50, iy + 21, label, 14)
                          + credit_mark(cx + 55, iy + 33, 4) + text(cx + 64, iy + 37, f"{cost:,}", 11, fill=MUTED) + '</g>')
 
-    ry = py + ph + 18
-    rh = 236
-    parts.append(clipped(px, ry, pw, rh, 22))
-    parts.append(f'<g class="s" {delay(0.6)}>{title(inner, ry + 56, "COMBAT REPORT", "", size=36)}</g>')
-    for i, (label, value) in enumerate(REPORT):
-        y = ry + 92 + i * 46
-        parts.append(f'<g class="r" {delay(0.8 + i * 0.12)}>' + text(inner, y, label, 10, spacing=2.5, fill=ACCENT)
-                     + text(inner, y + 19, value, 16) + '</g>')
-    divider = px + pw / 2
-    parts.append(f'<line x1="{divider}" y1="{ry + 28}" x2="{divider}" y2="{ry + rh - 28}" stroke="{EDGE}"/>')
-    fx = divider + 28
-    fw = px + pw - 28 - fx
-    for i, (icon_name, victim) in enumerate(KILL_FEED):
-        y = ry + 30 + i * 46
-        parts.append(f'<g class="s" {delay(1.2 + i * 0.35)}>'
-                     f'<rect x="{fx}" y="{y}" width="{fw}" height="36" fill="{CARD}"/><rect x="{fx}" y="{y}" width="3" height="36" fill="{ACCENT}"/>'
-                     + text(fx + 14, y + 23, "KAIZAKI", 13, fill=ACCENT) + icon(icon_name, fx + 92, y + 7, 22)
-                     + f'<circle cx="{fx + 132}" cy="{y + 18}" r="7" fill="none" stroke="{ALERT}" stroke-width="1.5"/>'
-                     f'<circle cx="{fx + 132}" cy="{y + 18}" r="1.8" fill="{ALERT}"/>'
-                     + text(fx + 148, y + 23, victim, 13, fill=ALERT) + '</g>')
-    return svg_document(int(ry + rh + 24), "".join(parts))
+    return svg_document(int(py + ph + 24), "".join(parts))
 
 
 def range_card(stats):
     parts = []
-    px, py, pw, ph = 40, 24, WIDTH - 80, 300
+    px, py, pw, ph = 40, 24, WIDTH - 80, 360
     parts.append(clipped(px, py, pw, ph, 22))
     parts.append(f'<g class="s">{title(px + 28, py + 56, "THE RANGE", "SHOOTING TEST // LAST 52 WEEKS")}</g>')
     figures = [("HITS", stats["total"]), ("TARGETS", stats["active_days"]), ("BEST DAY", stats["best_day"])]
@@ -453,7 +489,7 @@ def range_card(stats):
 
     spacing_s, lead = 0.75, 0.8
     cycle = lead + len(targets) * spacing_s + 2.6
-    rules = [f"@keyframes tg{{0%{{fill:var(--c)}}2%{{fill:#fff}}6%{{fill:#3a2a46}}94%{{fill:#3a2a46}}100%{{fill:var(--c)}}}}",
+    rules = [f"@keyframes tg{{0%{{fill:var(--c)}}2%{{fill:#fff}}6%{{fill:#3a1c24}}94%{{fill:#3a1c24}}100%{{fill:var(--c)}}}}",
              f"@keyframes xh{{0%{{opacity:0;transform:scale(1.8)}}4%{{opacity:1;transform:scale(1)}}94%{{opacity:1}}100%{{opacity:0}}}}",
              f".tg{{animation:tg {cycle:.2f}s linear infinite}}",
              f".xh{{opacity:0;transform-box:fill-box;transform-origin:center;animation:xh {cycle:.2f}s linear infinite}}"]
@@ -463,7 +499,7 @@ def range_card(stats):
         hit_at = lead + i * spacing_s
         level = 0.35 + 0.65 * (count / peak)
         parts.append(f'<g><rect class="tg" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" '
-                     f'style="--c:rgba(196,113,237,{level:.2f});fill:var(--c);animation-delay:{hit_at:.2f}s"/>'
+                     f'style="--c:rgba(255,77,94,{level:.2f});fill:var(--c);animation-delay:{hit_at:.2f}s"/>'
                      f'<path class="xh" d="M{x + 3} {y + 3} L{x + cell - 3} {y + cell - 3} M{x + cell - 3} {y + 3} L{x + 3} {y + cell - 3}" '
                      f'stroke="#fff" stroke-width="1.8" stroke-linecap="round" {delay(hit_at)}/></g>')
         arrive = hit_at / cycle * 100
@@ -483,16 +519,47 @@ def range_card(stats):
                  f'<path d="M-17 0h8M9 0h8M0 -17v8M0 9v8" stroke="{ALERT}" stroke-width="1.6"/>'
                  f'<circle r="1.8" fill="{ALERT}"/></g></g>')
 
-    bar_y = py + ph - 34
-    bar_x, bar_w = px + 150, 420
+    bar_y = py + ph - 30
+    bar_x, bar_w = px + 150, 380
     progress_end = (lead + max(len(targets) - 1, 0) * spacing_s) / cycle * 100
     rules.append(f"@keyframes prog{{0%{{transform:scaleX(0)}}{progress_end:.2f}%{{transform:scaleX(1)}}96%{{transform:scaleX(1)}}100%{{transform:scaleX(0)}}}}")
     rules.append(f".prog{{transform-box:fill-box;transform-origin:left center;animation:prog {cycle:.2f}s linear infinite;animation-delay:{lead:.2f}s;transform:scaleX(0)}}")
     parts.append(text(px + 28, bar_y + 4, "TARGETS CLEARED", 10, spacing=2.5, fill=MUTED))
     parts.append(f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="3" fill="{EDGE}"/>')
     parts.append(f'<rect class="prog" x="{bar_x}" y="{bar_y}" width="{bar_w}" height="3" fill="{ACCENT}"/>')
-    parts.append(text(px + pw - 28, bar_y + 6, f"{stats['active_days']} TARGETS · {stats['total']} HITS · EACH SQUARE IS ONE DAY",
-                      10, spacing=1.5, fill=MUTED, anchor="end"))
+    parts.append(text(px + 28, bar_y - 22, "EACH SQUARE IS ONE DAY · EACH TARGET IS A DAY WITH CONTRIBUTIONS", 10, spacing=1.5, fill=MUTED))
+
+    # ammo counter: one number per window between shots
+    hits = [(lead + i * spacing_s) / cycle * 100 for i in range(len(targets))]
+    edges = [0.0] + hits + [99.0]
+    ammo_x = px + pw - 270
+    for k in range(len(targets) + 1):
+        a, b = edges[k], edges[k + 1]
+        if k == len(targets):
+            b = 99.0
+        frames_k = (f"0%{{opacity:{1 if k == 0 else 0}}}" + (f"{a:.2f}%{{opacity:1}}" if k else "")
+                    + f"{b - 0.01:.2f}%{{opacity:1}}{b:.2f}%{{opacity:0}}" + f"100%{{opacity:{1 if k == 0 else 0}}}")
+        rules.append(f"@keyframes am{k}{{{frames_k}}}.am{k}{{animation:am{k} {cycle:.2f}s steps(1,end) infinite}}")
+        parts.append(f'<g class="am{k}">' + text(ammo_x, bar_y + 6, str(len(targets) - k), 40, "t", anchor="end") + '</g>')
+    parts.append(text(ammo_x + 6, bar_y + 6, f"/ {len(targets)}", 14, fill=MUTED))
+
+    # rifle with recoil and muzzle flash on each hit
+    kick, flash = ["0%{transform:none}"], ["0%{opacity:0}"]
+    for h in hits:
+        kick += [f"{h:.2f}%{{transform:translateX(-7px) rotate(-2deg)}}", f"{min(h + 1.6, 99.9):.2f}%{{transform:none}}"]
+        flash += [f"{max(h - 0.01, 0):.2f}%{{opacity:0}}", f"{h:.2f}%{{opacity:1}}", f"{min(h + 0.9, 99.9):.2f}%{{opacity:0}}"]
+    kick.append("100%{transform:none}")
+    flash.append("100%{opacity:0}")
+    rules.append("@keyframes kick{" + "".join(kick) + "}.kick{transform-box:fill-box;transform-origin:30% 60%;"
+                 f"animation:kick {cycle:.2f}s linear infinite}}")
+    rules.append("@keyframes flash{" + "".join(flash) + "}.flash{opacity:0;animation:flash " + f"{cycle:.2f}s linear infinite}}")
+    rifle_x, rifle_w = px + pw - 238, 200
+    rifle_y = py + ph - 82
+    muzzle_x, muzzle_y = rifle_x + rifle_w, rifle_y + 13.5 * rifle_w / 120
+    parts.append(f'<g class="kick">{gun("rifle", rifle_x, rifle_y, rifle_w)}</g>')
+    parts.append(f'<g class="flash"><polygon points="{muzzle_x},{muzzle_y - 7} {muzzle_x + 22},{muzzle_y} {muzzle_x},{muzzle_y + 7} '
+                 f'{muzzle_x + 8},{muzzle_y}" fill="#ffd27a"/><circle cx="{muzzle_x + 4}" cy="{muzzle_y}" r="5" fill="#fff"/></g>')
+    parts.append(text(px + pw - 28, py + ph - 14, "RIFLE", 10, spacing=3, fill=MUTED, anchor="end"))
     return svg_document(int(py + ph + 24), "".join(parts), extra_style="".join(rules))
 
 
@@ -596,33 +663,170 @@ def career_card(stats):
                      f'transform="rotate(45 {lx + 4} {ly - 4})" fill="{lang_color}"/>' + text(lx + 16, ly, lang.upper(), 12)
                      + text(lx + bar_w / 2 - 16, ly, f"{share:.1f}%", 11, fill=MUTED, anchor="end") + '</g>')
 
-    # competitive strip
-    comp_y = py + ph + 18
-    comp_h = 150
-    parts.append(clipped(px, comp_y, pw, comp_h, 22))
-    parts.append(f'<g class="r" {delay(1.1)}>' + emblem(inner + 70, comp_y + 75, 52, color) + '</g>')
-    parts.append(f'<g class="s" {delay(1.2)}>' + text(inner + 150, comp_y + 40, "COMPETITIVE // CURRENT RANK", 10, spacing=2.5, fill=MUTED)
-                 + text(inner + 150, comp_y + 82, f"{name} {division}".strip(), 48, "t", fill=color)
-                 + text(inner + 150, comp_y + 104, f"{stats['total']:,} CONTRIBUTIONS IN THE LAST 365 DAYS", 12) + '</g>')
-    meter_x, meter_w = inner + 520, 340
-    parts.append(text(meter_x, comp_y + 46, f"{points} / 100 PTS", 14))
-    if next_name:
-        parts.append(text(meter_x + meter_w, comp_y + 46, f"{to_next} TO {next_name}", 11, spacing=1.5, fill=MUTED, anchor="end"))
-    parts.append(f'<rect x="{meter_x}" y="{comp_y + 56}" width="{meter_w}" height="6" fill="{EDGE}"/>')
-    parts.append(f'<rect class="g" {delay(1.3)} x="{meter_x}" y="{comp_y + 56}" width="{meter_w * max(points, 2) / 100:.1f}" height="6" fill="{color}"/>')
-    ladder_step = meter_w / (len(TIERS) - 1)
-    parts.append(f'<line x1="{meter_x}" y1="{comp_y + 100}" x2="{meter_x + meter_w}" y2="{comp_y + 100}" stroke="{EDGE}"/>')
-    for i, (tier_name, _, tier_color) in enumerate(TIERS):
-        dx = meter_x + i * ladder_step
-        size = 12 if i == tier_index else 7
-        stroke = f'stroke="#fff" stroke-width="2"' if i == tier_index else ""
-        cls = 'class="p"' if i == tier_index else ""
-        parts.append(f'<rect {cls} x="{dx - size / 2}" y="{comp_y + 100 - size / 2}" width="{size}" height="{size}" '
-                     f'transform="rotate(45 {dx} {comp_y + 100})" fill="{tier_color}" {stroke} opacity="{1 if i <= tier_index else 0.35}"/>')
-    parts.append(text(meter_x, comp_y + 128, TIERS[0][0], 9, spacing=1.5, fill=MUTED))
-    parts.append(text(meter_x + meter_w, comp_y + 128, TIERS[-1][0], 9, spacing=1.5, fill=MUTED, anchor="end"))
     defs = '<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>'
-    return svg_document(int(comp_y + comp_h + 24), "".join(parts), extra_defs=defs)
+    return svg_document(int(py + ph + 24), "".join(parts), extra_defs=defs)
+
+
+def killfeed_card():
+    parts = []
+    px, py, pw, ph = 40, 24, WIDTH - 80, 236
+    inner = px + 28
+    parts.append(clipped(px, py, pw, ph, 22))
+    parts.append(f'<g class="s">{title(inner, py + 56, "COMBAT REPORT", "", size=36)}</g>')
+    for i, (label, value) in enumerate(REPORT):
+        y = py + 92 + i * 46
+        parts.append(f'<g class="r" {delay(0.3 + i * 0.12)}>' + text(inner, y, label, 10, spacing=2.5, fill=ACCENT)
+                     + text(inner, y + 19, value, 16) + '</g>')
+    divider = px + pw / 2
+    parts.append(f'<line x1="{divider}" y1="{py + 28}" x2="{divider}" y2="{py + ph - 28}" stroke="{EDGE}"/>')
+    fx = divider + 28
+    fw = px + pw - 28 - fx
+    cycle = 7.0
+    rules = ["@keyframes feed{0%{opacity:0;transform:translateX(30px)}6%{opacity:1;transform:none}"
+             "88%{opacity:1;transform:none}94%{opacity:0;transform:none}100%{opacity:0}}",
+             f".feed{{opacity:0;animation:feed {cycle}s cubic-bezier(.2,.7,.2,1) infinite}}"]
+    for i, (icon_name, victim) in enumerate(KILL_FEED):
+        y = py + 30 + i * 46
+        parts.append(f'<g class="feed" {delay(0.6 + i * 0.45)}>'
+                     f'<rect x="{fx}" y="{y}" width="{fw}" height="36" fill="{CARD}"/><rect x="{fx}" y="{y}" width="3" height="36" fill="{TEAL}"/>'
+                     + text(fx + 14, y + 23, "KAIZAKI", 13, fill=TEAL) + icon(icon_name, fx + 92, y + 7, 22)
+                     + f'<circle cx="{fx + 132}" cy="{y + 18}" r="7" fill="none" stroke="{ALERT}" stroke-width="1.5"/>'
+                     f'<path d="M{fx + 132} {y + 7}v5M{fx + 132} {y + 24}v5M{fx + 121} {y + 18}h5M{fx + 138} {y + 18}h5" stroke="{ALERT}" stroke-width="1.5"/>'
+                     + text(fx + 150, y + 23, victim, 13, fill=ALERT) + '</g>')
+    return svg_document(int(py + ph + 24), "".join(parts), extra_style="".join(rules))
+
+
+HALF = 600
+
+
+def rank_card(stats):
+    parts = []
+    px, py, pw, ph = 24, 24, HALF - 48, 320
+    inner = px + 28
+    parts.append(clipped(px, py, pw, ph, 20))
+    parts.append(f'<rect x="{inner}" y="{py + 26}" width="4" height="16" fill="{ACCENT}"/>')
+    parts.append(text(inner + 14, py + 40, "COMPETITIVE", 14, spacing=3))
+    parts.append(text(px + pw - 28, py + 40, "LAST 365 DAYS", 11, spacing=2.5, fill=MUTED, anchor="end"))
+    name, division, color, points, to_next, next_name, tier_index = rank_of(stats["total"])
+    parts.append(f'<g class="r" {delay(0.2)}>' + emblem(inner + 92, py + 150, 74, color) + '</g>')
+    tx = inner + 200
+    parts.append(f'<g class="s" {delay(0.35)}>' + text(tx, py + 112, "CURRENT RANK", 11, spacing=2.5, fill=MUTED)
+                 + text(tx, py + 156, f"{name} {division}".strip(), 50, "t", fill=color)
+                 + text(tx, py + 182, f"{stats['total']:,} CONTRIBUTIONS", 14) + '</g>')
+    meter_w = px + pw - 28 - tx
+    parts.append(f'<rect x="{tx}" y="{py + 200}" width="{meter_w}" height="6" fill="{EDGE}"/>')
+    parts.append(f'<rect class="g" {delay(0.6)} x="{tx}" y="{py + 200}" width="{meter_w * max(points, 2) / 100:.1f}" height="6" fill="{color}"/>')
+    parts.append(text(tx, py + 226, f"{points} / 100 PTS", 13))
+    if next_name:
+        parts.append(text(tx + meter_w, py + 226, f"{to_next} TO {next_name}", 11, spacing=1.5, fill=MUTED, anchor="end"))
+    ladder_x, ladder_w = inner + 10, pw - 76
+    ladder_y = py + 278
+    step = ladder_w / (len(TIERS) - 1)
+    parts.append(f'<line x1="{ladder_x}" y1="{ladder_y}" x2="{ladder_x + ladder_w}" y2="{ladder_y}" stroke="{EDGE}"/>')
+    for i, (tier_name, _, tier_color) in enumerate(TIERS):
+        dx = ladder_x + i * step
+        current = i == tier_index
+        size = 14 if current else 8
+        stroke = 'stroke="#fff" stroke-width="2"' if current else ""
+        parts.append(f'<g class="{"p" if current else "r"}" {delay(0.8 + i * 0.06)}><rect x="{dx - size / 2}" y="{ladder_y - size / 2}" '
+                     f'width="{size}" height="{size}" transform="rotate(45 {dx} {ladder_y})" fill="{tier_color}" {stroke} '
+                     f'opacity="{1 if i <= tier_index else 0.35}"/></g>')
+    defs = '<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>'
+    return svg_document(int(py + ph + 24), "".join(parts), extra_defs=defs, width=HALF)
+
+
+MATCHES = [
+    ("Portofolio-Khalil", "Personal portfolio website", "HTML · CSS"),
+    ("Manajemen_Kost", "Boarding house management app", "JAVASCRIPT"),
+    ("Laporan-Praktikum3-PemWeb", "Web programming lab report", "PHP"),
+    ("Laporan-Praktikum2-PemWeb", "Web programming lab report", "HTML"),
+]
+
+
+def matches_card():
+    parts = []
+    px, py, pw, ph = 24, 24, HALF - 48, 320
+    inner = px + 28
+    parts.append(clipped(px, py, pw, ph, 20))
+    parts.append(f'<rect x="{inner}" y="{py + 26}" width="4" height="16" fill="{ACCENT}"/>')
+    parts.append(text(inner + 14, py + 40, "MATCH HISTORY", 14, spacing=3))
+    parts.append(text(px + pw - 28, py + 40, "PROJECTS", 11, spacing=2.5, fill=MUTED, anchor="end"))
+    for i, (repo, desc, tech) in enumerate(MATCHES):
+        y = py + 62 + i * 62
+        parts.append(f'<g class="s" {delay(0.2 + i * 0.12)}>' + clipped(inner, y, pw - 56, 52, 8, fill=CARD)
+                     + f'<rect x="{inner}" y="{y}" width="4" height="52" fill="{TEAL if i < 2 else EDGE}"/>'
+                     + text(inner + 18, y + 22, repo.upper(), 15)
+                     + text(inner + 18, y + 40, desc, 12, fill=MUTED)
+                     + text(inner + pw - 70, y + 31, tech, 11, spacing=1.5, fill=ACCENT, anchor="end") + '</g>')
+    return svg_document(int(py + ph + 24), "".join(parts), width=HALF)
+
+
+def comms_button(kicker, label, glyph, suffix=""):
+    width, height = 280, 64
+    parts = [clipped(1, 1, width - 2, height - 2, 10, fill=PANEL),
+             f'<rect x="1" y="1" width="62" height="{height - 2}" fill="{ACCENT}"/>',
+             glyph,
+             text(80, 25, kicker, 9, spacing=2.5, fill=MUTED),
+             text(80, 50, label, 26, "t", spacing=1)]
+    if suffix:
+        parts.append(f'<g class="p"><circle cx="{width - 56}" cy="{height / 2}" r="4" fill="{TEAL}"/></g>'
+                     + text(width - 46, height / 2 + 4, suffix, 11, spacing=2, fill=TEAL))
+    else:
+        parts.append(f'<g class="p"><path d="M{width - 48} 22l10 10-10 10M{width - 36} 22l10 10-10 10" fill="none" '
+                     f'stroke="{ACCENT}" stroke-width="3"/></g>')
+    return svg_document(height, "".join(parts), width=width, plain=True)
+
+
+def github_glyph():
+    return (f'<g transform="translate(14 15)">{icon("github", 0, 0, 34)}</g>')
+
+
+def globe_glyph():
+    return ('<g fill="none" stroke="#fff" stroke-width="2.4"><circle cx="32" cy="32" r="14"/><ellipse cx="32" cy="32" rx="6" ry="14"/>'
+            '<path d="M18 32h28M20 25h24M20 39h24"/></g>')
+
+
+def eye_glyph():
+    return ('<path d="M14 32c6-9 12-12 18-12s12 3 18 12c-6 9-12 12-18 12s-12-3-18-12z" fill="#fff"/>'
+            f'<circle cx="32" cy="32" r="6" fill="{ACCENT}"/>')
+
+
+DIVIDER_WORDS = "HTML · CSS · JAVASCRIPT · PHP · MYSQL · TAILWIND · BOOTSTRAP · FIGMA · GIT · "
+
+
+def divider_card():
+    width, height = WIDTH, 34
+    loop = 1400
+    cy = height / 2
+    strip = (text(0, cy + 4, DIVIDER_WORDS * 2, 10, spacing=0, fill=MUTED,
+                  extra=f'textLength="{loop}" lengthAdjust="spacing"')
+             + text(loop, cy + 4, DIVIDER_WORDS * 2, 10, fill=MUTED, extra=f'textLength="{loop}" lengthAdjust="spacing"'))
+    rules = [f"@keyframes marquee{{to{{transform:translateX(-{loop}px)}}}}", ".mq{animation:marquee 40s linear infinite}"]
+    defs = ('<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+            '<stop offset=".15" stop-color="#fff"/><stop offset=".42" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>'
+            '<stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".58" stop-color="#fff"/><stop offset=".85" stop-color="#fff"/>'
+            '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            f'<mask id="m"><rect width="{width}" height="{height}" fill="url(#fade)"/></mask>')
+    mid = width / 2
+    body = (f'<g mask="url(#m)"><g class="mq">{strip}</g></g>'
+            f'<path d="M{mid - 48} {cy}h30M{mid + 18} {cy}h30" stroke="{ACCENT}" stroke-width="2"/>'
+            f'<rect class="p" x="{mid - 6}" y="{cy - 6}" width="12" height="12" transform="rotate(45 {mid} {cy})" fill="{ACCENT}"/>')
+    return svg_document(height, body, extra_style="".join(rules), extra_defs=defs, plain=True)
+
+
+def footer_card():
+    height = 230
+    parts = []
+    mid = WIDTH / 2
+    parts.append(f'<rect class="g" x="{mid - 300}" y="60" width="600" height="1" fill="{EDGE}"/>')
+    parts.append(f'<g class="r" {delay(0.2)}>' + text(mid, 52, "MATCH COMPLETE", 12, spacing=6, fill=ACCENT, anchor="middle") + '</g>')
+    parts.append(f'<g class="r" {delay(0.4)}>' + text(mid, 150, "GG", 110, "t", anchor="middle", spacing=8) + '</g>')
+    parts.append(f'<g class="glow">' + text(mid, 150, "GG", 110, "t", fill="none", anchor="middle", spacing=8,
+                                             extra=f'stroke="{ACCENT}" stroke-width="1.5" transform="translate(6 6)"') + '</g>')
+    parts.append(f'<g class="r" {delay(0.7)}>' + text(mid, 186, "THANKS FOR STOPPING BY // QUEUE UP AGAIN SOON", 13, spacing=3,
+                                                    fill=MUTED, anchor="middle") + '</g>')
+    parts.append(f'<rect class="g" {delay(0.5)} x="{mid - 40}" y="200" width="80" height="3" fill="{ACCENT}"/>')
+    return svg_document(height, "".join(parts))
 
 
 def main():
@@ -634,6 +838,14 @@ def main():
         "arsenal.svg": arsenal_card(),
         "range.svg": range_card(stats),
         "career.svg": career_card(stats),
+        "killfeed.svg": killfeed_card(),
+        "rank.svg": rank_card(stats),
+        "matches.svg": matches_card(),
+        "divider.svg": divider_card(),
+        "footer.svg": footer_card(),
+        "comms-github.svg": comms_button("COMMS // 01", "GITHUB", github_glyph()),
+        "comms-portfolio.svg": comms_button("COMMS // 02", "PORTFOLIO", globe_glyph()),
+        "intel-repos.svg": comms_button("INTEL // 03", f"{stats['repos']} REPOS", eye_glyph(), suffix="LIVE"),
     }
     for file_name, svg in cards.items():
         (OUT / file_name).write_text(svg, encoding="utf-8")

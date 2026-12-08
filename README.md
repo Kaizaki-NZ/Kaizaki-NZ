@@ -1,54 +1,40 @@
-<p align="center">
-  <img width="100%" src="assets/hero.svg" alt="Khalil (Kaizaki-NZ), web developer and informatics student" />
-</p>
+<div align="center">
 
-<p align="center">
-  <a href="https://github.com/Kaizaki-NZ">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=C471ED&center=true&vCenter=true&width=600&lines=Hi+there%2C+I%27m+Khalil+%F0%9F%91%8B;Informatics+student+%26+web+developer;I+turn+ideas+into+websites+%F0%9F%8C%90;HTML+%C2%B7+CSS+%C2%B7+JavaScript+%C2%B7+PHP;Building+a+boarding+house+management+app+%F0%9F%8F%A0;Leveling+up+in+PHP+%26+MySQL+%F0%9F%9A%80;Anime+fan+with+an+eye+for+clean+UI+%E2%9C%A8" alt="Typing SVG" />
-  </a>
-</p>
+<img src="./assets/hero.svg" width="100%" alt="Agent select: Khalil (Kaizaki-NZ), web developer and informatics student" />
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Kaizaki-NZ&label=Profile%20Views&color=c471ed&style=flat-square" alt="profile views" />
-  <a href="https://github.com/Kaizaki-NZ?tab=followers"><img src="https://img.shields.io/github/followers/Kaizaki-NZ?label=Followers&style=flat-square&color=6a11cb" alt="followers" /></a>
-</p>
+<a href="https://github.com/Kaizaki-NZ?tab=repositories"><img src="./assets/comms-github.svg" height="44" alt="GitHub" /></a>
+<a href="https://github.com/Kaizaki-NZ/Portofolio-Khalil"><img src="./assets/comms-portfolio.svg" height="44" alt="Portfolio" /></a>
+<a href="https://github.com/Kaizaki-NZ?tab=repositories"><img src="./assets/intel-repos.svg" height="44" alt="Public repositories" /></a>
 
-## About me
+<img src="./assets/divider.svg" width="100%" alt="" />
 
-I'm an informatics student, and building websites is the part of it I enjoy most. Right now I'm working on my [portfolio site](https://github.com/Kaizaki-NZ/Portofolio-Khalil), getting better at JavaScript, and learning backend work with PHP and MySQL.
+<img src="./assets/abilities.svg" width="100%" alt="Abilities: Markup Wall (HTML, CSS), Style Flash (Tailwind, Bootstrap), Script Smoke (JavaScript), Data Protocol (PHP, MySQL)" />
 
-If you're building something for the web and want another pair of hands, I'm open to collaborating. I can help with HTML, CSS, JavaScript, and PHP.
+<img src="./assets/divider.svg" width="100%" alt="" />
 
-Outside of code, I like anime and clean UI design.
+<img src="./assets/arsenal.svg" width="100%" alt="Arsenal: Git, GitHub, VS Code, HTML, CSS, JavaScript, Bootstrap, Tailwind, PHP, MySQL, XAMPP, Figma" />
 
-<p align="center">
-  <img width="100%" src="assets/abilities.svg" alt="Abilities: HTML and CSS, Tailwind and Bootstrap, JavaScript, PHP with MySQL" />
-</p>
+<img src="./assets/divider.svg" width="100%" alt="" />
 
-<p align="center">
-  <img width="100%" src="assets/arsenal.svg" alt="Tech stack: Git, GitHub, VS Code, HTML, CSS, JavaScript, Bootstrap, Tailwind, PHP, MySQL, XAMPP, Figma" />
-</p>
+<img src="./assets/killfeed.svg" width="100%" alt="Combat report: building a boarding house management app, learning PHP and MySQL, open to collaborate" />
 
-<p align="center">
-  <img width="100%" src="assets/range.svg" alt="Contribution graph for the last 52 weeks" />
-</p>
+<img src="./assets/divider.svg" width="100%" alt="" />
 
-<p align="center">
-  <img width="100%" src="assets/career.svg" alt="Contribution stats, streaks, languages and rank" />
-</p>
+<img src="./assets/range.svg" width="100%" alt="The Range: contribution graph for the last 52 weeks" />
 
-## Projects
+<img src="./assets/career.svg" width="100%" alt="Career: contributions, streaks, stats and languages" />
 
-| Project | Description | Tech |
-|---|---|---|
-| [Portofolio-Khalil](https://github.com/Kaizaki-NZ/Portofolio-Khalil) | Personal portfolio website | HTML, CSS |
-| [Manajemen_Kost](https://github.com/Kaizaki-NZ/Manajemen_Kost) | Boarding house (kost) management app | JavaScript |
-| [Laporan-Praktikum3-PemWeb](https://github.com/Kaizaki-NZ/Laporan-Praktikum3-PemWeb) | Web programming lab report | PHP |
-| [Laporan-Praktikum2-PemWeb](https://github.com/Kaizaki-NZ/Laporan-Praktikum2-PemWeb) | Web programming lab report | HTML |
+<img src="./assets/divider.svg" width="100%" alt="" />
 
-## Find me
+<table>
+  <tr>
+    <td valign="top" width="50%"><img src="./assets/rank.svg" width="100%" alt="Competitive rank from contributions in the last 365 days" /></td>
+    <td valign="top" width="50%"><img src="./assets/matches.svg" width="100%" alt="Match history: Portofolio-Khalil, Manajemen_Kost, and web programming lab reports" /></td>
+  </tr>
+</table>
 
-<p align="center">
-  <a href="https://github.com/Kaizaki-NZ"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-  <a href="https://github.com/Kaizaki-NZ/Portofolio-Khalil"><img src="https://img.shields.io/badge/Portfolio-6a11cb?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
-</p>
+<img src="./assets/footer.svg" width="100%" alt="GG. Thanks for stopping by." />
+
+<sub>This profile isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</sub>
+
+</div>
