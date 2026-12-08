@@ -1,6 +1,5 @@
-<!-- ============ HEADER ============ -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:6a11cb,100:c471ed&height=200&section=header&text=Hi,%20I'm%20Khalil%20👋&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Web%20Developer%20%7C%20Informatics%20Student&descAlignY=58&descSize=18" alt="header" />
+  <img width="100%" src="assets/hero.svg" alt="Khalil (Kaizaki-NZ), web developer and informatics student" />
 </p>
 
 <p align="center">
@@ -16,20 +15,26 @@
 
 ## About me
 
-<img align="right" width="260" src="https://user-images.githubusercontent.com/74038190/229223263-cf2e4b07-2615-4f87-9c38-e37600f8381a.gif" alt="developer at a desk" />
-
 I'm an informatics student, and building websites is the part of it I enjoy most. Right now I'm working on my [portfolio site](https://github.com/Kaizaki-NZ/Portofolio-Khalil), getting better at JavaScript, and learning backend work with PHP and MySQL.
 
 If you're building something for the web and want another pair of hands, I'm open to collaborating. I can help with HTML, CSS, JavaScript, and PHP.
 
 Outside of code, I like anime and clean UI design.
 
-<br clear="right" />
-
-## Tech stack
+<p align="center">
+  <img width="100%" src="assets/abilities.svg" alt="Abilities: HTML and CSS, Tailwind and Bootstrap, JavaScript, PHP with MySQL" />
+</p>
 
 <p align="center">
   <img width="100%" src="assets/arsenal.svg" alt="Tech stack: Git, GitHub, VS Code, HTML, CSS, JavaScript, Bootstrap, Tailwind, PHP, MySQL, XAMPP, Figma" />
+</p>
+
+<p align="center">
+  <img width="100%" src="assets/range.svg" alt="Contribution graph for the last 52 weeks" />
+</p>
+
+<p align="center">
+  <img width="100%" src="assets/career.svg" alt="Contribution stats, streaks, languages and rank" />
 </p>
 
 ## Projects
@@ -41,29 +46,9 @@ Outside of code, I like anime and clean UI design.
 | [Laporan-Praktikum3-PemWeb](https://github.com/Kaizaki-NZ/Laporan-Praktikum3-PemWeb) | Web programming lab report | PHP |
 | [Laporan-Praktikum2-PemWeb](https://github.com/Kaizaki-NZ/Laporan-Praktikum2-PemWeb) | Web programming lab report | HTML |
 
-## GitHub stats
-
-<p align="center">
-  <img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Kaizaki-NZ&theme=radical" alt="contributions" />
-</p>
-
-<p align="center">
-  <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Kaizaki-NZ&theme=radical" alt="stats" />
-  <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Kaizaki-NZ&theme=radical" alt="top languages" />
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=Kaizaki-NZ&theme=radical&hide_border=true&background=0d1117" alt="streak" />
-</p>
-
 ## Find me
 
 <p align="center">
   <a href="https://github.com/Kaizaki-NZ"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
   <a href="https://github.com/Kaizaki-NZ/Portofolio-Khalil"><img src="https://img.shields.io/badge/Portfolio-6a11cb?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
-</p>
-
-<!-- ============ FOOTER ============ -->
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:c471ed,50:6a11cb,100:0d1117&height=120&section=footer" alt="footer" />
 </p>
