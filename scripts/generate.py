@@ -50,6 +50,9 @@ query($login:String!){ user(login:$login){
   repositoriesContributedTo(contributionTypes:[COMMIT,PULL_REQUEST,ISSUE,REPOSITORY]){ totalCount }
   repositories(first:100, ownerAffiliations:OWNER, isFork:false, privacy:PUBLIC){
     totalCount nodes{ stargazerCount languages(first:10, orderBy:{field:SIZE,direction:DESC}){ edges{ size node{ name color } } } } }
+  pinnedItems(first:6, types:REPOSITORY){ nodes{ ... on Repository{ name description primaryLanguage{ name } } } }
+  recent: repositories(first:8, ownerAffiliations:OWNER, privacy:PUBLIC, orderBy:{field:PUSHED_AT, direction:DESC}){
+    nodes{ name description primaryLanguage{ name } } }
 }}"""
 
 
@@ -133,6 +136,7 @@ def summarize(user):
             ("GRINDER", "10+ ON A WEEKEND", weekend_best >= 10),
         ],
         "weekly": [sum(d["contributionCount"] for d in w["contributionDays"]) for w in weeks],
+        **match_history(user),
     }
 
 
@@ -787,23 +791,34 @@ def rank_card(stats):
     return svg_document(int(py + ph + 24), "".join(parts), extra_defs=defs, width=HALF)
 
 
-MATCHES = [
-    ("Portofolio-Khalil", "Personal portfolio website", "HTML · CSS"),
-    ("Manajemen_Kost", "Boarding house management app", "JAVASCRIPT"),
-    ("Laporan-Praktikum3-PemWeb", "Web programming lab report", "PHP"),
-    ("Laporan-Praktikum2-PemWeb", "Web programming lab report", "HTML"),
-]
+MATCH_SLOTS = 4
 
 
-def matches_card():
+def shorten(value, limit):
+    return value if len(value) <= limit else value[:limit - 1].rstrip(" _-.") + "…"
+
+
+def match_history(user):
+    """Pinned repositories, or the most recently pushed ones when nothing is pinned."""
+    pinned = [node for node in user["pinnedItems"]["nodes"] if node]
+    source = pinned or [node for node in user["recent"]["nodes"] if node["name"] != LOGIN]
+    matches = []
+    for repo in source[:MATCH_SLOTS]:
+        language = (repo["primaryLanguage"] or {}).get("name") or "MIXED"
+        description = repo["description"] or f"{language} project"
+        matches.append((shorten(repo["name"].replace("_", " "), 30), shorten(description, 52), language.upper()))
+    return {"matches": matches, "matches_label": "PINNED" if pinned else "RECENT"}
+
+
+def matches_card(stats):
     parts = []
     px, py, pw, ph = 24, 24, HALF - 48, 320
     inner = px + 28
     parts.append(clipped(px, py, pw, ph, 20))
     parts.append(f'<rect x="{inner}" y="{py + 26}" width="4" height="16" fill="{ACCENT}"/>')
     parts.append(text(inner + 14, py + 40, "MATCH HISTORY", 14, spacing=3))
-    parts.append(text(px + pw - 28, py + 40, "PROJECTS", 11, spacing=2.5, fill=MUTED, anchor="end"))
-    for i, (repo, desc, tech) in enumerate(MATCHES):
+    parts.append(text(px + pw - 28, py + 40, stats["matches_label"], 11, spacing=2.5, fill=MUTED, anchor="end"))
+    for i, (repo, desc, tech) in enumerate(stats["matches"]):
         y = py + 62 + i * 62
         parts.append(f'<g class="s" {delay(0.2 + i * 0.12)}>' + clipped(inner, y, pw - 56, 52, 8, fill=CARD)
                      + f'<rect x="{inner}" y="{y}" width="4" height="52" fill="{TEAL if i < 2 else EDGE}"/>'
@@ -899,7 +914,7 @@ def main():
         "career.svg": career_card(stats),
         "killfeed.svg": killfeed_card(),
         "rank.svg": rank_card(stats),
-        "matches.svg": matches_card(),
+        "matches.svg": matches_card(stats),
         "divider.svg": divider_card(),
         "footer.svg": footer_card(),
         "comms-github.svg": comms_button("COMMS // 01", "GITHUB", github_glyph()),
