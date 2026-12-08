@@ -383,8 +383,8 @@ ABILITIES = [
      "TAILWIND · BOOTSTRAP", "tailwind", 2),
     ("E", "SIGNATURE", "SCRIPT SMOKE", ["Brings static pages to", "life with interactive", "JavaScript."],
      "JAVASCRIPT", "js", 1),
-    ("X", "ULTIMATE", "DATA PROTOCOL", ["Wires the frontend to a", "PHP backend and a MySQL", "database."],
-     "PHP · MYSQL · XAMPP", "php", 0),
+    ("X", "ULTIMATE", "DATA PROTOCOL", ["Wires the frontend to PHP", "or Supabase, backed by", "MySQL and PostgreSQL."],
+     "PHP · SQL · SUPABASE", "php", 0),
 ]
 
 
@@ -431,7 +431,8 @@ ARSENAL = [
     ("SIDEARMS", "TOOLING", [("git", "GIT", 400), ("github", "GITHUB", 400), ("vscode", "VS CODE", 200)]),
     ("SMGS", "FRONTEND", [("html", "HTML", 800), ("css", "CSS", 1100), ("js", "JAVASCRIPT", 1600),
                           ("bootstrap", "BOOTSTRAP", 1200), ("tailwind", "TAILWIND", 1400)]),
-    ("RIFLES", "BACKEND", [("php", "PHP", 2200), ("mysql", "MYSQL", 2000), ("xampp", "XAMPP", 900)]),
+    ("RIFLES", "BACKEND", [("php", "PHP", 2200), ("mysql", "MYSQL", 2000), ("postgres", "POSTGRESQL", 2100),
+                          ("supabase", "SUPABASE", 1800), ("xampp", "XAMPP", 900)]),
     ("SNIPERS", "DESIGN", [("figma", "FIGMA", 2500)]),
 ]
 KILL_FEED = [("js", "UNDEFINED IS NOT A FUNCTION"), ("css", "DIV NOT CENTERED"),
@@ -819,7 +820,7 @@ def eye_glyph():
             f'<circle cx="32" cy="32" r="6" fill="{ACCENT}"/>')
 
 
-DIVIDER_WORDS = "HTML · CSS · JAVASCRIPT · PHP · MYSQL · TAILWIND · BOOTSTRAP · FIGMA · GIT · "
+DIVIDER_WORDS = "HTML · CSS · JAVASCRIPT · PHP · MYSQL · POSTGRESQL · SUPABASE · TAILWIND · BOOTSTRAP · FIGMA · GIT · "
 
 
 def divider_card():
