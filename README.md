@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/hero.svg?v=cfa6f71a" width="100%" alt="Agent select: Khalil (Kaizaki-NZ), web developer and informatics student" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/hero.svg?v=707ea01d" width="100%" alt="Agent select: Khalil (Kaizaki-NZ), web developer and informatics student" />
 
 <a href="https://github.com/Kaizaki-NZ?tab=repositories"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/comms-github.svg?v=dec133ac" height="44" alt="GitHub" /></a>
 <a href="https://github.com/Kaizaki-NZ/Portofolio-Khalil"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/comms-portfolio.svg?v=b56bda4b" height="44" alt="Portfolio" /></a>

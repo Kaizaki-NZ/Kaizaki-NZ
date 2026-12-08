@@ -306,6 +306,19 @@ def gun(kind, x, y, width, extra=""):
 
 # ---------------------------------------------------------------- cards
 
+def avatar_data_uri():
+    """The account's current GitHub profile picture as a data URI, or None when it can't be fetched."""
+    try:
+        with urllib.request.urlopen(f"https://github.com/{LOGIN}.png?size=240", timeout=30) as response:
+            content_type = response.headers.get_content_type()
+            image_bytes = response.read()
+    except OSError:
+        return None
+    if not content_type.startswith("image/"):
+        return None
+    return f"data:{content_type};base64,{base64.b64encode(image_bytes).decode()}"
+
+
 def hero_card():
     height = 360
     parts = []
@@ -346,7 +359,16 @@ def hero_card():
                  f'fill="{ACCENT}" opacity="0.5" filter="url(#blur)"/>')
     parts.append(f'<rect x="{cx - 52}" y="{cy - 52}" width="104" height="104" transform="rotate(45 {cx} {cy})" '
                  f'fill="#141826" stroke="{ACCENT}" stroke-width="2"/>')
-    parts.append(text(cx, cy + 30, "K", 88, "t", fill=ACCENT, anchor="middle"))
+    avatar = avatar_data_uri()
+    if avatar:  # GitHub profile picture inside the diamond, with the red edge redrawn on top
+        half = 52 * 1.4142
+        parts.append(f'<clipPath id="diamond"><polygon points="{cx},{cy - half} {cx + half},{cy} {cx},{cy + half} {cx - half},{cy}"/></clipPath>'
+                     f'<image x="{cx - half}" y="{cy - half}" width="{half * 2}" height="{half * 2}" clip-path="url(#diamond)" '
+                     f'preserveAspectRatio="xMidYMid slice" href="{avatar}"/>'
+                     f'<rect x="{cx - 52}" y="{cy - 52}" width="104" height="104" transform="rotate(45 {cx} {cy})" '
+                     f'fill="none" stroke="{ACCENT}" stroke-width="3"/>')
+    else:
+        parts.append(text(cx, cy + 30, "K", 88, "t", fill=ACCENT, anchor="middle"))
     # lock in button
     parts.append(f'<g class="p">{clipped(cx - 78, 262, 156, 38, 10, fill=ACCENT, stroke=ACCENT)}'
                  + text(cx, 289, "LOCK IN", 26, "t", fill=BG, anchor="middle", spacing=3) + '</g>')
