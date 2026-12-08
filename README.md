@@ -3,7 +3,7 @@
 <img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/hero.svg?v=707ea01d" width="100%" alt="Agent select: Khalil (Kaizaki-NZ), web developer and informatics student" />
 
 <a href="https://github.com/Kaizaki-NZ?tab=repositories"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/comms-github.svg?v=dec133ac" height="44" alt="GitHub" /></a>
-<a href="https://github.com/Kaizaki-NZ/Portofolio-Khalil"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/comms-portfolio.svg?v=b56bda4b" height="44" alt="Portfolio" /></a>
+<a href="https://www.linkedin.com/in/khalil-amin-adillah-3a539b27a"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/comms-linkedin.svg?v=f82ceb14" height="44" alt="LinkedIn" /></a>
 <a href="https://github.com/Kaizaki-NZ?tab=repositories"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/intel-repos.svg?v=3d6c3ed6" height="44" alt="Public repositories" /></a>
 
 <img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=7352fa6b" width="100%" alt="" />

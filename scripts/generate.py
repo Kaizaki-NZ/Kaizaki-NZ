@@ -837,6 +837,13 @@ def globe_glyph():
             '<path d="M18 32h28M20 25h24M20 39h24"/></g>')
 
 
+def linkedin_glyph():
+    """Plain "in" mark drawn from shapes."""
+    return ('<rect x="16" y="16" width="32" height="32" rx="6" fill="#fff"/>'
+            f'<g fill="{ACCENT}"><circle cx="24.5" cy="23.5" r="2.8"/><rect x="22" y="28" width="5" height="13"/>'
+            '<path d="M30 28h4.6v2c1-1.6 2.7-2.4 4.6-2.4 3.5 0 4.8 2.2 4.8 5.8V41h-5v-6.8c0-1.8-.6-2.8-2.1-2.8s-2 1-2 2.8V41H30z"/></g>')
+
+
 def eye_glyph():
     return ('<path d="M14 32c6-9 12-12 18-12s12 3 18 12c-6 9-12 12-18 12s-12-3-18-12z" fill="#fff"/>'
             f'<circle cx="32" cy="32" r="6" fill="{ACCENT}"/>')
@@ -895,7 +902,7 @@ def main():
         "divider.svg": divider_card(),
         "footer.svg": footer_card(),
         "comms-github.svg": comms_button("COMMS // 01", "GITHUB", github_glyph()),
-        "comms-portfolio.svg": comms_button("COMMS // 02", "PORTFOLIO", globe_glyph()),
+        "comms-linkedin.svg": comms_button("COMMS // 02", "LINKEDIN", linkedin_glyph()),
         "intel-repos.svg": comms_button("INTEL // 03", f"{stats['repos']} REPOS", eye_glyph(), suffix="LIVE"),
     }
     for file_name, svg in cards.items():
