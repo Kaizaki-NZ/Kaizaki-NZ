@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="https://github.com/Kaizaki-NZ">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=C471ED&center=true&vCenter=true&width=600&lines=Building+things+for+the+web+🌐;HTML+·+CSS+·+JavaScript+·+PHP;Always+learning+something+new+✨" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=C471ED&center=true&vCenter=true&width=600&lines=I+build+websites;HTML+·+CSS+·+JavaScript+·+PHP;Currently+learning+PHP+and+MySQL" alt="Typing SVG" />
   </a>
 </p>
 
@@ -14,24 +14,19 @@
   <a href="https://github.com/Kaizaki-NZ?tab=followers"><img src="https://img.shields.io/github/followers/Kaizaki-NZ?label=Followers&style=flat-square&color=6a11cb" alt="followers" /></a>
 </p>
 
----
-
-## 🧑‍💻 About Me
+## About me
 
 <img align="right" width="300" src="https://raw.githubusercontent.com/devSouvik/devSouvik/master/gif3.gif" alt="coding" />
 
-- 🎓 Informatics student who loves building websites
-- 🔭 Currently working on **[Portofolio-Khalil](https://github.com/Kaizaki-NZ/Portofolio-Khalil)**
-- 🌱 Learning **JavaScript** deeper and backend with **PHP & MySQL**
-- 🤝 Open to collaborate on web projects
-- 💬 Ask me about **HTML, CSS, JavaScript, PHP**
-- ⚡ Fun fact: I like anime and clean UI design
+I'm an informatics student, and building websites is the part of it I enjoy most. Right now I'm working on my [portfolio site](https://github.com/Kaizaki-NZ/Portofolio-Khalil), getting better at JavaScript, and learning backend work with PHP and MySQL.
+
+If you're building something for the web and want another pair of hands, I'm open to collaborating. I can help with HTML, CSS, JavaScript, and PHP.
+
+Outside of code, I like anime and clean UI design.
 
 <br clear="right" />
 
----
-
-## 🛠️ Tech Stack
+## Tech stack
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=html,css,js,php,mysql,bootstrap,tailwind&theme=dark" alt="languages" />
@@ -39,9 +34,7 @@
   <img src="https://skillicons.dev/icons?i=git,github,vscode,figma,xampp&theme=dark" alt="tools" />
 </p>
 
----
-
-## 🚀 Featured Projects
+## Projects
 
 <p align="center">
   <a href="https://github.com/Kaizaki-NZ/Portofolio-Khalil">
@@ -54,14 +47,12 @@
 
 | Project | Description | Tech |
 |---|---|---|
-| 🌐 [Portofolio-Khalil](https://github.com/Kaizaki-NZ/Portofolio-Khalil) | My personal portfolio website | HTML, CSS |
-| 🏠 [Manajemen_Kost](https://github.com/Kaizaki-NZ/Manajemen_Kost) | Boarding house (kost) management app | JavaScript |
-| 📘 [Laporan-Praktikum3-PemWeb](https://github.com/Kaizaki-NZ/Laporan-Praktikum3-PemWeb) | Web programming lab report | PHP |
-| 📗 [Laporan-Praktikum2-PemWeb](https://github.com/Kaizaki-NZ/Laporan-Praktikum2-PemWeb) | Web programming lab report | HTML |
+| [Portofolio-Khalil](https://github.com/Kaizaki-NZ/Portofolio-Khalil) | Personal portfolio website | HTML, CSS |
+| [Manajemen_Kost](https://github.com/Kaizaki-NZ/Manajemen_Kost) | Boarding house (kost) management app | JavaScript |
+| [Laporan-Praktikum3-PemWeb](https://github.com/Kaizaki-NZ/Laporan-Praktikum3-PemWeb) | Web programming lab report | PHP |
+| [Laporan-Praktikum2-PemWeb](https://github.com/Kaizaki-NZ/Laporan-Praktikum2-PemWeb) | Web programming lab report | HTML |
 
----
-
-## 📊 GitHub Stats
+## GitHub stats
 
 <p align="center">
   <img height="170" src="https://github-readme-stats.vercel.app/api?username=Kaizaki-NZ&show_icons=true&theme=radical&hide_border=true&bg_color=0d1117&count_private=true&include_all_commits=true" alt="stats" />
@@ -76,9 +67,7 @@
   <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Kaizaki-NZ&bg_color=0d1117&color=c471ed&line=6a11cb&point=ffffff&area=true&hide_border=true" alt="activity graph" />
 </p>
 
----
-
-## 📫 Connect With Me
+## Find me
 
 <p align="center">
   <a href="https://github.com/Kaizaki-NZ"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
