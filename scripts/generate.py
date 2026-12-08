@@ -354,9 +354,9 @@ def hero_card():
     parts.append(f'<g class="s" {delay(0.1)}><rect x="{lx}" y="68" width="9" height="9" fill="{ACCENT}"/>'
                  + text(lx + 18, 77, f"AGENT // {LOGIN.upper()}", 12, spacing=3, fill=MUTED) + '</g>')
     parts.append(f'<g class="s" {delay(0.25)}>' + text(lx - 4, 182, "KHALIL", 118, "t") + '</g>')
-    parts.append(f'<g class="s" {delay(0.4)}>' + text(lx, 236, "KAIZAKI", 58, "t", fill="none",
+    parts.append(f'<g class="s" {delay(0.4)}>' + text(lx, 236, "AMIN", 58, "t", fill="none",
                                                     extra=f'stroke="{ACCENT}" stroke-width="1.6"') + '</g>')
-    parts.append(f'<g class="s" {delay(0.5)}>' + text(lx + 170, 230, "// BUILDS FOR THE WEB", 13, spacing=2, fill=TEXT) + '</g>')
+    parts.append(f'<g class="s" {delay(0.5)}>' + text(lx + 104, 230, "// BUILDS FOR THE WEB", 13, spacing=2, fill=TEXT) + '</g>')
     fields = [("ROLE", "WEB DEVELOPER"), ("CLASS", "INFORMATICS STUDENT"), ("MAIN", "PHP · JAVASCRIPT")]
     fx = lx
     for i, (label, value) in enumerate(fields):
