@@ -1,39 +1,39 @@
 <div align="center">
 
-<img src="./assets/hero.svg?v=cfa6f71a" width="100%" alt="Agent select: Khalil (Kaizaki-NZ), web developer and informatics student" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/hero.svg?v=cfa6f71a" width="100%" alt="Agent select: Khalil (Kaizaki-NZ), web developer and informatics student" />
 
-<a href="https://github.com/Kaizaki-NZ?tab=repositories"><img src="./assets/comms-github.svg?v=dec133ac" height="44" alt="GitHub" /></a>
-<a href="https://github.com/Kaizaki-NZ/Portofolio-Khalil"><img src="./assets/comms-portfolio.svg?v=b56bda4b" height="44" alt="Portfolio" /></a>
-<a href="https://github.com/Kaizaki-NZ?tab=repositories"><img src="./assets/intel-repos.svg?v=3d6c3ed6" height="44" alt="Public repositories" /></a>
+<a href="https://github.com/Kaizaki-NZ?tab=repositories"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/comms-github.svg?v=dec133ac" height="44" alt="GitHub" /></a>
+<a href="https://github.com/Kaizaki-NZ/Portofolio-Khalil"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/comms-portfolio.svg?v=b56bda4b" height="44" alt="Portfolio" /></a>
+<a href="https://github.com/Kaizaki-NZ?tab=repositories"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/intel-repos.svg?v=3d6c3ed6" height="44" alt="Public repositories" /></a>
 
-<img src="./assets/divider.svg?v=4af8e0bb" width="100%" alt="" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=4af8e0bb" width="100%" alt="" />
 
-<img src="./assets/abilities.svg?v=c0868cc9" width="100%" alt="Abilities: Markup Wall (HTML, CSS), Style Flash (Tailwind, Bootstrap), Script Smoke (JavaScript), Data Protocol (PHP, MySQL)" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/abilities.svg?v=c0868cc9" width="100%" alt="Abilities: Markup Wall (HTML, CSS), Style Flash (Tailwind, Bootstrap), Script Smoke (JavaScript), Data Protocol (PHP, MySQL)" />
 
-<img src="./assets/divider.svg?v=4af8e0bb" width="100%" alt="" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=4af8e0bb" width="100%" alt="" />
 
-<img src="./assets/arsenal.svg?v=b7ad8108" width="100%" alt="Arsenal: Git, GitHub, VS Code, HTML, CSS, JavaScript, Bootstrap, Tailwind, PHP, MySQL, XAMPP, Figma" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/arsenal.svg?v=b7ad8108" width="100%" alt="Arsenal: Git, GitHub, VS Code, HTML, CSS, JavaScript, Bootstrap, Tailwind, PHP, MySQL, XAMPP, Figma" />
 
-<img src="./assets/divider.svg?v=4af8e0bb" width="100%" alt="" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=4af8e0bb" width="100%" alt="" />
 
-<img src="./assets/killfeed.svg?v=ddded6bb" width="100%" alt="Combat report: building a boarding house management app, learning PHP and MySQL, open to collaborate" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/killfeed.svg?v=ddded6bb" width="100%" alt="Combat report: building a boarding house management app, learning PHP and MySQL, open to collaborate" />
 
-<img src="./assets/divider.svg?v=4af8e0bb" width="100%" alt="" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=4af8e0bb" width="100%" alt="" />
 
-<img src="./assets/range.svg?v=d5f3833a" width="100%" alt="The Range: contribution graph for the last 52 weeks" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/range.svg?v=d5f3833a" width="100%" alt="The Range: contribution graph for the last 52 weeks" />
 
-<img src="./assets/career.svg?v=85caf863" width="100%" alt="Career: contributions, streaks, stats and languages" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/career.svg?v=85caf863" width="100%" alt="Career: contributions, streaks, stats and languages" />
 
-<img src="./assets/divider.svg?v=4af8e0bb" width="100%" alt="" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=4af8e0bb" width="100%" alt="" />
 
 <table>
   <tr>
-    <td valign="top" width="50%"><img src="./assets/rank.svg?v=3665a2ea" width="100%" alt="Competitive rank from contributions in the last 365 days" /></td>
-    <td valign="top" width="50%"><img src="./assets/matches.svg?v=2d8102c8" width="100%" alt="Match history: Portofolio-Khalil, Manajemen_Kost, and web programming lab reports" /></td>
+    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/rank.svg?v=3665a2ea" width="100%" alt="Competitive rank from contributions in the last 365 days" /></td>
+    <td valign="top" width="50%"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/matches.svg?v=2d8102c8" width="100%" alt="Match history: Portofolio-Khalil, Manajemen_Kost, and web programming lab reports" /></td>
   </tr>
 </table>
 
-<img src="./assets/footer.svg?v=23165dde" width="100%" alt="GG. Thanks for stopping by." />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/footer.svg?v=23165dde" width="100%" alt="GG. Thanks for stopping by." />
 
 <sub>This profile isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</sub>
 

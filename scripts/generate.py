@@ -17,6 +17,7 @@ LOGIN = "Kaizaki-NZ"
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = Path(__file__).resolve().parent / "assets"
 OUT = ROOT / "assets"
+RAW_BASE = f"https://raw.githubusercontent.com/{LOGIN}/{LOGIN}/main/assets"
 
 # Notebook outputs inflate byte counts, so they would drown out the languages actually written.
 EXCLUDED_LANGUAGES = {"Jupyter Notebook"}
@@ -890,9 +891,12 @@ def stamp_readme(cards):
         if file_name not in cards:
             return match.group(0)
         version = hashlib.sha1(cards[file_name].encode("utf-8")).hexdigest()[:8]
-        return f'src="./assets/{file_name}?v={version}"'
+        # Point straight at raw.githubusercontent: a relative link redirects there and drops the ?v=,
+        # so browsers would keep showing their cached copy.
+        return f'src="{RAW_BASE}/{file_name}?v={version}"'
 
-    updated = re.sub(r'src="\./assets/([\w.-]+\.svg)(?:\?v=\w+)?"', versioned, readme)
+    card_link = r'src="(?:\./assets|' + re.escape(RAW_BASE) + r')/([\w.-]+\.svg)(?:\?v=\w+)?"'
+    updated = re.sub(card_link, versioned, readme)
     if updated != readme:
         readme_path.write_text(updated, encoding="utf-8")
         print("stamped README card versions")
