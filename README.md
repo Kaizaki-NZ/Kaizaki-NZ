@@ -20,7 +20,7 @@
 
 <img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=93e80535" width="100%" alt="" />
 
-<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/range.svg?v=2bf26ed3" width="100%" alt="The Range: contribution graph for the last 52 weeks" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/range.svg?v=e90d21e2" width="100%" alt="The Range: contribution graph for the last 52 weeks" />
 
 <img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/career.svg?v=3a5c781a" width="100%" alt="Career: contributions, streaks, stats and languages" />
 
