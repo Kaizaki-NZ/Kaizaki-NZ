@@ -4,7 +4,7 @@
 
 <a href="https://github.com/Kaizaki-NZ?tab=repositories"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/comms-github.svg?v=dec133ac" height="44" alt="GitHub" /></a>
 <a href="https://www.linkedin.com/in/khalil-amin-adillah-3a539b27a"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/comms-linkedin.svg?v=f82ceb14" height="44" alt="LinkedIn" /></a>
-<a href="https://github.com/Kaizaki-NZ?tab=repositories"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/intel-repos.svg?v=f4d9a30d" height="44" alt="Public repositories" /></a>
+<a href="https://github.com/Kaizaki-NZ?tab=repositories"><img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/intel-repos.svg?v=70f37c35" height="44" alt="Public repositories" /></a>
 
 <img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=93e80535" width="100%" alt="" />
 
@@ -20,9 +20,9 @@
 
 <img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=93e80535" width="100%" alt="" />
 
-<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/range.svg?v=233ba5c3" width="100%" alt="The Range: contribution graph for the last 52 weeks" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/range.svg?v=84eeed34" width="100%" alt="The Range: contribution graph for the last 52 weeks" />
 
-<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/career.svg?v=959bbdc7" width="100%" alt="Career: contributions, streaks, stats and languages" />
+<img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/career.svg?v=d57b6892" width="100%" alt="Career: contributions, streaks, stats and languages" />
 
 <img src="https://raw.githubusercontent.com/Kaizaki-NZ/Kaizaki-NZ/main/assets/divider.svg?v=93e80535" width="100%" alt="" />
 
