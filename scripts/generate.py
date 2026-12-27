@@ -921,7 +921,8 @@ def main():
         "footer.svg": footer_card(),
         "comms-github.svg": comms_button("COMMS // 01", "GITHUB", github_glyph()),
         "comms-linkedin.svg": comms_button("COMMS // 02", "LINKEDIN", linkedin_glyph()),
-        "intel-repos.svg": comms_button("INTEL // 03", f"{stats['repos']} REPOS", eye_glyph(), suffix="LIVE"),
+        "comms-portfolio.svg": comms_button("COMMS // 03", "PORTFOLIO", globe_glyph()),
+        "intel-repos.svg": comms_button("INTEL // 04", f"{stats['repos']} REPOS", eye_glyph(), suffix="LIVE"),
     }
     for file_name, svg in cards.items():
         (OUT / file_name).write_text(svg, encoding="utf-8")
